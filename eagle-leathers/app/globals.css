@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply overflow-x-clip bg-cream font-body text-ink;
+}
+img {
+  max-width: 100%;
+}
+html.seen #splash {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .wrap {
+    padding-inline: max(1rem, calc((100% - 80rem) / 2));
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center bg-hide px-6 py-3 text-center text-cream transition-colors hover:bg-ink disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply !bg-gold !text-ink hover:!bg-cream;
+  }
+  .btn-outline {
+    @apply border border-hide !bg-transparent !text-current hover:!bg-hide/10;
+  }
+  .field {
+    @apply min-h-11 w-full border border-hide/40 bg-white/70 px-3 py-2;
+  }
+  .stitch {
+    @apply outline-dashed outline-1 -outline-offset-8 outline-gold/60;
+  }
+  .prose-page h2 {
+    @apply mb-2 mt-8 font-display text-2xl;
+  }
+  .prose-page p,
+  .prose-page li {
+    @apply leading-relaxed;
+  }
+  .prose-page p {
+    @apply mt-3;
+  }
+  .prose-page ul {
+    @apply mt-3 list-disc space-y-1 pl-6;
+  }
+  .prose-page a {
+    @apply underline;
+  }
+  .prose-page table {
+    @apply mt-4 w-full border-collapse text-left;
+  }
+  .prose-page th,
+  .prose-page td {
+    @apply border border-hide/30 px-3 py-2;
+  }
+  .prose-page th {
+    @apply bg-hide text-cream;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #8a5a2b;
+  outline-offset: 2px;
+}
