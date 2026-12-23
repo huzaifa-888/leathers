@@ -1,0 +1,8 @@
+# Copy this file to ".dev.vars" for `npm run preview`. Never commit .dev.vars.
+ADMIN_PASSWORD=
+SESSION_SECRET=
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_BUCKET=product-images
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=

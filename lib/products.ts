@@ -23,7 +23,7 @@ export type Product = {
 export type Category = { name: string; image?: string };
 
 /** Only these image paths are accepted: built-in assets and admin uploads. */
-export const IMAGE_RE = /^\/(uploads\/[0-9a-f]{16}|products\/[a-z0-9-]+|categories\/[a-z0-9-]+)\.webp$/;
+export const IMAGE_RE = /^\/(uploads\/[0-9a-f]{16}\.(webp|jpg|png)|(products|categories)\/[a-z0-9-]+\.webp)$/;
 
 export const priceOf = (p: Product) => p.sale ?? p.price;
 export const money = (n: number) => "Rs " + n.toLocaleString("en-PK");

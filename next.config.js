@@ -1,6 +1,8 @@
 const dev = process.env.NODE_ENV !== "production";
 // Product photos uploaded in /admin are served from Supabase Storage when it is configured.
-const supabaseOrigin = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).origin : "";
+const supabaseOrigin = process.env.SUPABASE_URL
+  ? new URL(process.env.SUPABASE_URL).origin
+  : "https://*.supabase.co";
 
 // If you add analytics / Meta Pixel / any third-party script, allow its domain here.
 const csp = [
@@ -20,6 +22,7 @@ const csp = [
 module.exports = {
   poweredByHeader: false,
   reactStrictMode: true,
+  images: { unoptimized: true },
   async headers() {
     return [
       {

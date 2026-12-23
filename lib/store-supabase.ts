@@ -202,7 +202,7 @@ async function removeCategory(name: string) {
 /* ---------- images (Supabase Storage, public bucket) ---------- */
 async function saveImage(name: string, buf: Buffer) {
   const { error } = await db().storage.from(BUCKET).upload(name, buf, {
-    contentType: "image/webp",
+    contentType: `image/${name.endsWith(".jpg") ? "jpeg" : name.split(".").pop()}`,
     cacheControl: "31536000",
     upsert: false,
   });
@@ -211,7 +211,7 @@ async function saveImage(name: string, buf: Buffer) {
 
 async function deleteUploads(urls: (string | undefined)[]) {
   const names = urls
-    .map((u) => u?.match(/^\/uploads\/([0-9a-f]{16}\.webp)$/)?.[1])
+    .map((u) => u?.match(/^\/uploads\/([0-9a-f]{16}\.(?:webp|jpg|png))$/)?.[1])
     .filter((n): n is string => !!n);
   if (names.length) await db().storage.from(BUCKET).remove(names); // best effort
 }

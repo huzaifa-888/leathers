@@ -39,6 +39,7 @@ export async function rateLimit(key: string, limit: number, windowMs: number) {
 }
 
 export const clientIp = (req: Request) =>
+  req.headers.get("cf-connecting-ip") ||
   req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
 
 export function sameOrigin(req: Request) {

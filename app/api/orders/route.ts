@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { after } from "next/server";
 import { guard, readJson } from "@/lib/security";
 import { validateOrder } from "@/lib/validate";
 import { addOrder, listProducts } from "@/lib/store";
@@ -41,8 +42,10 @@ export async function POST(req: Request) {
   const lines = order.items.map(
     (i) => `• ${i.name} x${i.qty} (${[i.size, i.color].filter(Boolean).join(", ")})`,
   );
-  void notifyOwner(
+  after(() =>
+    notifyOwner(
     `New order ${order.id}\n${order.customer.name} · ${order.customer.phone}\n${order.customer.address}, ${order.customer.city}\n${lines.join("\n")}\nTotal: ${money(order.total)} (COD)`,
+    ),
   );
 
   return Response.json({ id: order.id });

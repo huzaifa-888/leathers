@@ -39,13 +39,22 @@ Supabase holds everything: products, categories, orders, subscribers (Postgres) 
 How it works: orders, products and categories are rows in Postgres; photos uploaded in `/admin` are compressed and saved to the `product-images` bucket, and are shown on the site through stable `/uploads/<id>.webp` links that redirect to Supabase's CDN. Rate limiting (orders, login, subscribe) is counted in Postgres, so it works across all serverless instances.
 Local files remain a fallback for `npm run dev` when the two Supabase variables are empty.
 
+## Deploy on Cloudflare Workers
+
+1. Set up Supabase first (section above). Local-file storage does **not** work on Cloudflare.
+2. Push the code to GitHub, then Cloudflare -> Workers & Pages -> Create -> import the repository. The project name must be `eagle-leathers` (see `wrangler.jsonc`).
+3. Build command: `npx opennextjs-cloudflare build`. Deploy command: `npx opennextjs-cloudflare deploy`.
+4. Build variables: `NEXT_PUBLIC_SITE_URL`.
+5. Worker -> Settings -> Variables and Secrets (type **Secret**): `ADMIN_PASSWORD`, `SESSION_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and optionally the Telegram two.
+6. Deploy again, open `/admin` and check that it says **Storage: Supabase**.
+
 ## Admin panel (`/admin`)
 
 Tabs: **Orders**, **Products**, **Categories**.
 
 - **Products:** add/edit/delete; name, category, price, optional sale price, description, detail bullets, sizes, colours, up to 8 photos (first = main), _New_ / _Best seller_ flags, **Sold out** for the whole product, and tap-to-toggle **sold-out sizes**. Sold-out items show a badge, can't be added to cart, and the server rejects orders for them.
 - **Categories:** add/delete (a category with products can't be deleted) and set a photo for the homepage tile.
-- **Photos:** uploads (JPG/PNG/WebP, up to 12 MB) are auto-rotated, resized to max 1400×1750 and saved as compressed WebP in `DATA_DIR/uploads/`. Transparent PNGs keep their transparency, so upload a cut-out PNG for the clean catalogue look. The admin does **not** remove backgrounds itself; use remove.bg / Photoroom / Canva first.
+- **Photos:** uploads (JPG/PNG/WebP) are auto-rotated, resized in the browser to max 1400×1750, compressed, and saved to Supabase Storage. Transparent PNGs keep their transparency, so upload a cut-out PNG for the clean catalogue look. The admin does **not** remove backgrounds itself; use remove.bg / Photoroom / Canva first.
 - **Orders:** details, status changes, CSV export.
 
 ## Intro animation

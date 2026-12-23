@@ -130,7 +130,7 @@ const removeCategory = (name: string) =>
 /** Deletes admin-uploaded files (ignores built-in assets and anything that isn't an upload path). */
 async function deleteUploads(urls: (string | undefined)[]) {
   for (const u of urls) {
-    const m = u?.match(/^\/uploads\/([0-9a-f]{16}\.webp)$/);
+    const m = u?.match(/^\/uploads\/([0-9a-f]{16}\.(?:webp|jpg|png))$/);
     if (m) await fs.unlink(path.join(UPLOAD_DIR, m[1])).catch(() => undefined);
   }
 }
@@ -145,7 +145,7 @@ async function serveImage(name: string): Promise<Response> {
   try {
     const buf = await fs.readFile(path.join(UPLOAD_DIR, name));
     return new Response(new Uint8Array(buf), {
-      headers: { "content-type": "image/webp", "cache-control": "public, max-age=31536000, immutable" },
+      headers: { "content-type": `image/${name.endsWith(".jpg") ? "jpeg" : name.split(".").pop()}`, "cache-control": "public, max-age=31536000, immutable" },
     });
   } catch {
     return new Response("Not found", { status: 404 });
