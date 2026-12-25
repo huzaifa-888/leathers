@@ -21,7 +21,7 @@ export default function Loader() {
           /* private mode: splash may show again, no harm */
         }
       },
-      quick ? 300 : 1900,
+      quick ? 200 : 700,
     );
     return () => clearTimeout(t);
   }, []);
@@ -35,14 +35,14 @@ export default function Loader() {
           role="status"
           aria-label="Loading"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.25 }}
           className="fixed inset-0 z-[100] grid place-items-center bg-ink px-6 text-center"
         >
           <div>
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
             >
               <Image
                 src="/logo-light.png"
@@ -50,14 +50,14 @@ export default function Loader() {
                 width={940}
                 height={485}
                 priority
-                className="mx-auto w-64 max-w-[70vw] drop-shadow-[0_0_40px_rgba(200,164,93,.45)] sm:w-80"
+                className="mx-auto w-48 max-w-[60vw] drop-shadow-[0_0_40px_rgba(200,164,93,.45)] sm:w-60"
               />
             </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-              className="mt-4 font-display text-lg tracking-[0.25em] text-cream sm:text-xl"
+              transition={{ delay: 0.1, duration: 0.3 }}
+              className="mt-4 font-display text-sm tracking-[0.2em] text-cream sm:text-base"
             >
               {SITE.name.toUpperCase()}
             </motion.p>
@@ -66,7 +66,7 @@ export default function Loader() {
                 className="h-full bg-gold"
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 1.5, ease: "easeInOut" }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
               />
             </div>
           </div>

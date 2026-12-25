@@ -1,4 +1,4 @@
-# The Eagle Leathers: online store
+# The Eagle Leather: online store
 
 Next.js 15 + Tailwind. Cash-on-Delivery store with cart, checkout, order tracking and an admin panel.
 

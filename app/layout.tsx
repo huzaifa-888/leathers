@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import ChatBot from "@/components/ChatBot";
 import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 import Header from "@/components/Header";
@@ -40,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     logo: `${SITE.url}/logo.png`,
     ...(c.phone && { telephone: c.phone }),
     ...(c.email && { email: c.email }),
-    sameAs: [c.instagram, c.facebook].filter(Boolean),
+    sameAs: [c.instagram, c.facebook, c.tiktok, c.youtube].filter(Boolean),
   };
   return (
     <html lang="en" suppressHydrationWarning>
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="main">{children}</main>
           <Footer />
           <WhatsAppButton />
+          <ChatBot />
         </Providers>
       </body>
     </html>

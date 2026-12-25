@@ -45,15 +45,21 @@ export default async function Footer() {
           <Link href="/terms">Terms of service</Link>
           {c.phone && <a href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a>}
           {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
-          {c.instagram && (
-            <a href={c.instagram} target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
-          )}
-          {c.facebook && (
-            <a href={c.facebook} target="_blank" rel="noopener noreferrer">
-              Facebook
-            </a>
+          {(
+            [
+              ["Instagram", c.instagram],
+              ["Facebook", c.facebook],
+              ["TikTok", c.tiktok],
+              ["YouTube", c.youtube],
+              ["WhatsApp", c.whatsapp && `https://wa.me/${c.whatsapp}`],
+            ] as const
+          ).map(
+            ([label, href]) =>
+              href && (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              ),
           )}
         </div>
       </div>

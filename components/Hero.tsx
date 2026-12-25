@@ -8,9 +8,9 @@ export default function Hero() {
   const lines = SITE.tagline.split(". ").map((l, i, a) => (i < a.length - 1 ? l + "." : l));
   return (
     <section className="bg-ink p-4 text-cream">
-      <div className="stitch grid min-h-[70vh] items-center gap-8 overflow-hidden bg-gradient-to-br from-hide to-ink px-6 py-12 md:grid-cols-5 md:px-16">
+      <div className="stitch grid min-h-[60vh] items-center gap-8 overflow-hidden bg-gradient-to-br from-hide to-ink px-6 py-12 md:grid-cols-5 md:px-16">
         <div className="md:col-span-3">
-          <h1 className="font-display text-[2rem] sm:text-5xl xl:text-7xl">
+          <h1 className="font-display text-2xl sm:text-4xl xl:text-5xl">
             {lines.map((l, i) => (
               <span key={l} className="block overflow-hidden pb-2">
                 <motion.span
@@ -24,7 +24,7 @@ export default function Hero() {
               </span>
             ))}
           </h1>
-          <p className="my-6 max-w-md opacity-90">
+          <p className="my-5 max-w-md text-sm opacity-90 sm:text-base">
             Jackets, bags and everyday leather goods, made with care for material, stitching and durability.
           </p>
           <div className="flex flex-wrap gap-3">

@@ -1,4 +1,4 @@
--- The Eagle Leathers: Supabase schema.
+-- The Eagle Leather: Supabase schema.
 -- Run this once in: Supabase dashboard -> SQL Editor -> New query -> paste -> Run.
 -- Safe to run again: everything uses IF NOT EXISTS / OR REPLACE.
 
@@ -94,3 +94,9 @@ grant execute on function rate_limit_hit(text, int, int) to service_role;
 insert into storage.buckets (id, name, public)
 values ('product-images', 'product-images', true)
 on conflict (id) do nothing;
+
+-- The server (service_role) needs table access. The public "anon" role gets none.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table
+  public.categories, public.products, public.orders, public.subscribers, public.rate_limits
+to service_role;
